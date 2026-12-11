@@ -26,7 +26,12 @@
 <tr><td>Your calendars: name, color, whether you may change them</td><td>To list them, so you can show or hide each one.</td></tr>
 <tr><td>Your events: title, time, place, description, guests and their answers, meeting links</td><td>To show and search events, find your free times and remind you.</td></tr>
 </table></div>
-<p>The Google permission is <code>https://www.googleapis.com/auth/calendar</code>, with <code>openid</code> and <code>email</code>. Pigeonhole needs to write as well as read because it can create, change and delete events and answer invitations. It does so only when you ask.</p>
+<p>These are the Google permissions Pigeonhole asks for, with <code>openid</code> and <code>email</code>:</p>
+<ul>
+<li><code>https://www.googleapis.com/auth/calendar.events</code> to read your events and, only when you ask, to create, change and delete them and answer invitations;</li>
+<li><code>https://www.googleapis.com/auth/calendar.calendarlist.readonly</code> to read the list of your calendars.</li>
+</ul>
+<p>Pigeonhole cannot share your calendars, delete them or change their settings. Versions up to 3.1.0 asked for the wider permission <code>https://www.googleapis.com/auth/calendar</code>, and used it for the same things.</p>
 
 <h2>How Google data is used</h2>
 <p>Only for the calendar features you see in the app. It is not used for advertising, for profiling, or to develop or train AI or machine learning models. Nobody reads it but you.</p>
